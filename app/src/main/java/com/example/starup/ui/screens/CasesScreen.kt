@@ -196,9 +196,11 @@ fun CasesScreen(repo: StarRepository) {
     }
 
     if (showRoulette && wonItem != null) {
+        val isTeddy = wonItem!!.name == CaseGame.TEDDY_NAME
         RouletteDialog(
             rollItems = rouletteItems,
             won = wonItem!!,
+            isTeddy = isTeddy,
             onSell = {
                 scope.launch {
                     repo.addBalance(wonItem!!.price)
@@ -207,6 +209,14 @@ fun CasesScreen(repo: StarRepository) {
             },
             onKeep = {
                 scope.launch {
+                    repo.addInventoryItem("${wonItem!!.emoji}|${wonItem!!.name}|${wonItem!!.price} ⭐")
+                    showRoulette = false; opening = null; wonItem = null
+                }
+            },
+            onTeddyBonus = {
+                scope.launch {
+                    // мишка + 10 ⭐ бонус, итого 25 ⭐ (мишка продаётся сразу по цене 15 + бонус 10)
+                    repo.addBalance(CaseGame.TEDDY_PRICE + CaseGame.TEDDY_BONUS)
                     repo.addInventoryItem("${wonItem!!.emoji}|${wonItem!!.name}|${wonItem!!.price} ⭐")
                     showRoulette = false; opening = null; wonItem = null
                 }
@@ -268,7 +278,14 @@ private fun CaseOpenDialog(caseDef: CaseDef, balance: Long, canOpenGift: Boolean
 }
 
 @Composable
-private fun RouletteDialog(rollItems: List<PrizeItem>, won: PrizeItem, onSell: () -> Unit, onKeep: () -> Unit) {
+private fun RouletteDialog(
+    rollItems: List<PrizeItem>,
+    won: PrizeItem,
+    isTeddy: Boolean,
+    onSell: () -> Unit,
+    onKeep: () -> Unit,
+    onTeddyBonus: () -> Unit
+) {
     val listState = rememberLazyListState()
     var finished by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -313,10 +330,22 @@ private fun RouletteDialog(rollItems: List<PrizeItem>, won: PrizeItem, onSell: (
             if (finished) {
                 Text("Выпало: ${won.emoji} ${won.name}", color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text("${won.price} ⭐ • ${won.rarity.label}", color = Color(won.rarity.color), fontSize = 13.sp)
+                if (isTeddy) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("Подарок-мишка! Можно продать за 15 ⭐ или забрать мишку + 10 ⭐ бонусом (итого 25 ⭐).", color = TextSecondary, fontSize = 12.sp, textAlign = TextAlign.Center)
+                }
                 Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    PrimaryButton("Продать за ${won.price} ⭐", onClick = onSell, modifier = Modifier.weight(1f), brush = Brush.horizontalGradient(listOf(Gold, Color(0xFFFFA726))))
-                    PrimaryButton("Оставить", onClick = onKeep, modifier = Modifier.weight(1f))
+                if (isTeddy) {
+                    PrimaryButton("Продать за 15 ⭐", onClick = onSell, modifier = Modifier.fillMaxWidth(), brush = Brush.horizontalGradient(listOf(Gold, Color(0xFFFFA726))))
+                    Spacer(Modifier.height(8.dp))
+                    PrimaryButton("Мишка + 10 ⭐ бонус (25 ⭐)", onClick = onTeddyBonus, modifier = Modifier.fillMaxWidth(), brush = Brush.horizontalGradient(listOf(Purple, Pink)))
+                    Spacer(Modifier.height(8.dp))
+                    PrimaryButton("Оставить мишку", onClick = onKeep, modifier = Modifier.fillMaxWidth())
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                        PrimaryButton("Продать за ${won.price} ⭐", onClick = onSell, modifier = Modifier.weight(1f), brush = Brush.horizontalGradient(listOf(Gold, Color(0xFFFFA726))))
+                        PrimaryButton("Оставить", onClick = onKeep, modifier = Modifier.weight(1f))
+                    }
                 }
             } else {
                 Text("Крутим...", color = TextSecondary)

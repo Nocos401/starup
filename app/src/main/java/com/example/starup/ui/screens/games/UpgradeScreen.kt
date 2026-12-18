@@ -31,6 +31,7 @@ import com.example.starup.domain.PrizeCatalog
 import com.example.starup.domain.PrizeItem
 import com.example.starup.domain.UpgradeGame
 import com.example.starup.ui.components.GhostButton
+import com.example.starup.ui.components.InfoDialog
 import com.example.starup.ui.components.PrimaryButton
 import com.example.starup.ui.formatStars
 import com.example.starup.ui.theme.*

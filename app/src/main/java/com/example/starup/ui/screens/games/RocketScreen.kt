@@ -31,6 +31,7 @@ import com.example.starup.domain.BotBet
 import com.example.starup.domain.CrashGame
 import com.example.starup.domain.FakeData
 import com.example.starup.ui.components.GhostButton
+import com.example.starup.ui.components.InfoDialog
 import com.example.starup.ui.components.PrimaryButton
 import com.example.starup.ui.formatStars
 import com.example.starup.ui.theme.*

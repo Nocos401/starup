@@ -5,7 +5,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,4 +76,21 @@ fun SmallChip(text: String, selected: Boolean = false, onClick: () -> Unit = {})
     ) {
         Text(text, color = if (selected) Color.White else TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
+}
+
+@Composable
+fun InfoDialog(title: String, text: String, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Понятно", color = Purple, fontWeight = FontWeight.Bold)
+            }
+        },
+        title = { Text(title, color = TextPrimary, fontWeight = FontWeight.Bold) },
+        text = { Text(text, color = TextSecondary, fontSize = 14.sp, lineHeight = 20.sp) },
+        containerColor = BgCard,
+        tonalElevation = 0.dp,
+        shape = RoundedCornerShape(20.dp)
+    )
 }

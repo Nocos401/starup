@@ -34,6 +34,7 @@ import com.example.starup.domain.PlanePickupKind
 import com.example.starup.domain.PlaneRoundPlan
 import com.example.starup.domain.PlaneSpeed
 import com.example.starup.ui.components.GhostButton
+import com.example.starup.ui.components.InfoDialog
 import com.example.starup.ui.components.PrimaryButton
 import com.example.starup.ui.components.SmallChip
 import com.example.starup.ui.formatStars

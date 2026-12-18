@@ -15,9 +15,9 @@ class GameLogicTest {
 
     @Test
     fun rocketMultiplier_grows() {
-        val m1 = CrashGame.multiplierAt(0)
-        val m2 = CrashGame.multiplierAt(1000)
-        val m3 = CrashGame.multiplierAt(3000)
+        val m1 = CrashGame.multiplierAt(0L)
+        val m2 = CrashGame.multiplierAt(1000L)
+        val m3 = CrashGame.multiplierAt(3000L)
         assertTrue(m1 >= 1.0)
         assertTrue(m2 > m1)
         assertTrue(m3 > m2)
@@ -33,10 +33,9 @@ class GameLogicTest {
     }
 
     @Test
-    fun cowRoad_lengthAndDeterministic() {
-        val r1 = CowGame.generateRoad(12, CowDifficulty.HARD, Random(42))
-        val r2 = CowGame.generateRoad(12, CowDifficulty.HARD, Random(42))
-        assertEquals(12, r1.size)
+    fun cowIsCar_deterministic() {
+        val r1 = CowGame.isCar(Random(42), CowDifficulty.HARD)
+        val r2 = CowGame.isCar(Random(42), CowDifficulty.HARD)
         assertEquals(r1, r2)
     }
 
@@ -64,9 +63,12 @@ class GameLogicTest {
     }
 
     @Test
-    fun planeMultiplier_respectsSpeed() {
-        val slow = PlaneGame.multiplierAt(2000, 1)
-        val fast = PlaneGame.multiplierAt(2000, 4)
-        assertTrue(fast > slow)
+    fun planePlan_respectsSpeed() {
+        val slow = PlaneGame.generatePlan(PlaneSpeed.SLOW, Random(7), seed = 7L)
+        val turbo = PlaneGame.generatePlan(PlaneSpeed.TURBO, Random(7), seed = 7L)
+        assertTrue(slow.durationMs > turbo.durationMs)
+        assertTrue(turbo.pickups.size > slow.pickups.size)
+        assertEquals(10L, slow.pickups.size.toLong())
+        assertEquals(16L, turbo.pickups.size.toLong())
     }
 }

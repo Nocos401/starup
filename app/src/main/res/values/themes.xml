@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.StarUP" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#14172B</item>
+        <item name="android:navigationBarColor">#14172B</item>
+        <item name="android:windowBackground">#14172B</item>
+    </style>
+</resources>

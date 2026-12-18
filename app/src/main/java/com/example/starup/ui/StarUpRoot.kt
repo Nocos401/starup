@@ -95,7 +95,7 @@ fun StarUpRoot(repo: StarRepository) {
                     }
                     Box {
                         BalancePill(balance = balance, onClick = { showBalanceMenu = true })
-                        DropdownMenu(expanded = showBalanceMenu, onDismissRequest = { showBalanceMenu = false }, containerColor = BgCard) {
+                        DropdownMenu(expanded = showBalanceMenu, onDismissRequest = { showBalanceMenu = false }) {
                             DropdownMenuItem(text = { Text("Баланс: ${formatStars(balance)} ⭐", color = TextPrimary) }, onClick = { showBalanceMenu = false })
                             DropdownMenuItem(text = { Text("Выдать баланс", color = Gold) }, onClick = { showBalanceMenu = false; showBalanceSheet = true })
                             DropdownMenuItem(text = { Text("Обнулить", color = Red) }, onClick = { showBalanceMenu = false; scope.launch { repo.setBalance(0L) } })
